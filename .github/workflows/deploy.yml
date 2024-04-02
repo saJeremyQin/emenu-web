@@ -48,7 +48,7 @@ jobs:
             npm install            # Install dependencies
             npm run build          # Build Next.js app
             pm2 stop all           # Stop all existing PM2 processes
-            pm2 start next --name "next-emenu" -- start -p 3001  # Start Next.js app with PM2
+            pm2 start npm --name emenu-web -- run start -- -p 3001   # Start Next.js app with PM2
             sudo systemctl restart nginx  # Restart Nginx
           EOF
 
