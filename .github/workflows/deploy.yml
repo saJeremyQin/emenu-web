@@ -43,7 +43,7 @@ jobs:
         run: |
 
           ssh -o StrictHostKeyChecking=no -i ~/.ssh/Github-Actions ubuntu@${{ secrets.EC2_INSTANCE_HOSTNAME}} 'bash -s' << 'EOF'
-            cd /home/ubuntu/next-emenu
+            cd /home/ubuntu/emenu-web
             git pull origin master  # Pull latest changes from main branch
             npm install            # Install dependencies
             npm run build          # Build Next.js app
