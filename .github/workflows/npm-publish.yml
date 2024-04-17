@@ -1,0 +1,2 @@
+# This workflow will be used to publish static assests to aws s3, when new commits are pushed to s3 branch
+# to be done
