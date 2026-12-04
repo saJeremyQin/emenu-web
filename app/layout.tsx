@@ -5,7 +5,7 @@ const inter = Inter({ subsets: ['latin'] })
 
 export const metadata = {
   title: 'eMenu',
-  description: 'The cheapest way to build your own menu app',
+  description: 'Table ordering for restaurants: waiters take orders on a phone or tablet, owners manage the menu, tables and staff online.',
 }
 
 export default function RootLayout({
