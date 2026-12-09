@@ -90,15 +90,15 @@ terraform apply -var-file=prod.tfvars
 
 ## Deployment
 
-Upload the static build to S3, then clear the CloudFront cache:
+GitHub Actions ([`deploy.yml`](.github/workflows/deploy.yml)) deploys the site:
 
-```bash
-npm run build
-aws s3 sync out/ s3://<bucket_name> --delete
-aws cloudfront create-invalidation --distribution-id <distribution_id> --paths '/*'
-```
+| Event | What runs |
+|---|---|
+| Pull request into `dev` or `master` | Lint and build. No AWS access |
+| Merge to `master` | Approval in the `prod` Environment, then lint, build, upload to S3 and a CloudFront invalidation |
 
-**Coming next:** a GitHub Actions pipeline that lints, builds and deploys on every merge to `master`. It will sign in to AWS through GitHub's OIDC provider and assume an IAM role that can only write to this bucket and invalidate this distribution, so the repository stores no AWS keys.
+- **No stored AWS keys:** the deploy job signs in through GitHub's OIDC provider. It assumes an IAM role that trusts only this repository's `prod` Environment, and that role can only write to the site bucket and invalidate its distribution.
+- **Caching:** files under `_next/static/` have content-hashed names, so they're cached for a year (`immutable`). HTML and other files are revalidated on every request, so a deploy shows up straight away.
 
 ## Related projects
 
