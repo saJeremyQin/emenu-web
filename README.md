@@ -57,7 +57,7 @@ infra/              Terraform for S3, CloudFront, ACM and the edge function
 
 ## Local development
 
-Requires Node.js 20 or later.
+Requires Node.js 24 (the version CI uses; Node.js 20 or later works).
 
 ```bash
 npm install
@@ -99,15 +99,16 @@ GitHub Actions ([`deploy.yml`](.github/workflows/deploy.yml)) deploys the site:
 
 - **No stored AWS keys:** the deploy job signs in through GitHub's OIDC provider. It assumes an IAM role that trusts only this repository's `prod` Environment, and that role can only write to the site bucket and invalidate its distribution.
 - **Caching:** files under `_next/static/` have content-hashed names, so they're cached for a year (`immutable`). HTML and other files are revalidated on every request, so a deploy shows up straight away.
+- **Build stamp:** each page carries `<meta name="build" content="<commit>">` with the first 7 characters of the deployed commit, so you can check which version is live from the page source.
 
 ## Related projects
 
 eMenu has 4 parts:
 
 - **eMenu Web** (this repository): the landing site
-- **eMenu Admin**: the web console for restaurant owners
-- **eMenu Backend**: the API, on AWS with MongoDB Atlas
-- **eMenu App**: the React Native app waiters use at the table
+- **[eMenu Admin](https://github.com/saJeremyQin/eMenu-admin):** the web console for restaurant owners
+- **[eMenu Backend](https://github.com/saJeremyQin/eMenu-backend):** the GraphQL API, on AWS with MongoDB Atlas
+- **[eMenu App](https://github.com/saJeremyQin/eMenuApp):** the React Native app waiters use at the table
 
 ## Branching
 
