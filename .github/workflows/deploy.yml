@@ -5,7 +5,7 @@
 #                                           then build, upload to S3, clear CloudFront cache
 #
 # AWS login is OIDC: GitHub gives the deploy job a short-lived token, which AWS swaps for
-# the role gha-emenu-web-prod (eMenu-backend/infra/bootstrap/iam-web.tf). That role trusts
+# the role gha-emenu-web-prod (emenu-backend/infra/bootstrap/iam-web.tf). That role trusts
 # only jobs in this repo's `prod` Environment and can only write to the site bucket and
 # invalidate its distribution. No AWS keys are stored in GitHub.
 #

@@ -106,9 +106,9 @@ GitHub Actions ([`deploy.yml`](.github/workflows/deploy.yml)) deploys the site:
 eMenu has 4 parts:
 
 - **eMenu Web** (this repository): the landing site
-- **[eMenu Admin](https://github.com/saJeremyQin/eMenu-admin):** the web console for restaurant owners
-- **[eMenu Backend](https://github.com/saJeremyQin/eMenu-backend):** the GraphQL API, on AWS with MongoDB Atlas
-- **[eMenu App](https://github.com/saJeremyQin/eMenuApp):** the React Native app waiters use at the table
+- **[eMenu Admin](https://github.com/saJeremyQin/emenu-admin):** the web console for restaurant owners
+- **[eMenu Backend](https://github.com/saJeremyQin/emenu-backend):** the GraphQL API, on AWS with MongoDB Atlas
+- **[eMenu App](https://github.com/saJeremyQin/emenu-app):** the React Native app waiters use at the table
 
 ## Branching
 
