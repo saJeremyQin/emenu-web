@@ -11,7 +11,8 @@ import {
   faShieldHalved,
 } from '@fortawesome/free-solid-svg-icons';
 
-import { ADMIN_URL, CONTACT_EMAIL } from '@/lib/site';
+import { JsonLd } from '@/components/json-ld';
+import { ADMIN_URL, CONTACT_EMAIL, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '@/lib/site';
 
 const features: { icon: IconDefinition; title: string; text: string }[] = [
   {
@@ -46,6 +47,37 @@ const features: { icon: IconDefinition; title: string; text: string }[] = [
   },
 ];
 
+// Only what the page itself says: the Free plan (Pro is "coming soon", so it isn't offered yet)
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${SITE_URL}/#organization`,
+      name: SITE_NAME,
+      url: SITE_URL,
+      logo: `${SITE_URL}/eMenu-icon.svg`,
+      email: CONTACT_EMAIL,
+    },
+    {
+      '@type': 'SoftwareApplication',
+      name: SITE_NAME,
+      url: SITE_URL,
+      description: SITE_DESCRIPTION,
+      applicationCategory: 'BusinessApplication',
+      operatingSystem: 'Web',
+      publisher: { '@id': `${SITE_URL}/#organization` },
+      offers: {
+        '@type': 'Offer',
+        name: 'Free',
+        description: 'Up to 8 tables, unlimited dishes and waiters',
+        price: '0',
+        priceCurrency: 'AUD',
+      },
+    },
+  ],
+};
+
 const steps = [
   'Sign up and create your restaurant.',
   'Add your menu and invite your waiters.',
@@ -55,6 +87,7 @@ const steps = [
 export default function Home() {
   return (
     <main className="min-h-screen">
+      <JsonLd data={structuredData} />
       {/* Header */}
       <header className="mx-auto flex max-w-5xl items-center justify-between px-4 py-6">
         <Image src="/eMenu.svg" alt="eMenu" width={100} height={40} priority />
