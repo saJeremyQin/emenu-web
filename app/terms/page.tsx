@@ -1,9 +1,13 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { LegalPage, Section, Email } from '@/components/legal';
+import { OPEN_GRAPH_BASE } from '@/lib/site';
 
-export const metadata = {
-  title: 'Terms of Service | eMenu',
+export const metadata: Metadata = {
+  title: 'Terms of Service', // the layout adds " | eMenu"
   description: 'The terms for using eMenu.',
+  alternates: { canonical: '/terms' },
+  openGraph: { ...OPEN_GRAPH_BASE, url: '/terms', title: 'Terms of Service | eMenu', description: 'The terms for using eMenu.' },
 };
 
 export default function TermsPage() {
