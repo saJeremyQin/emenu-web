@@ -1,8 +1,12 @@
+import type { Metadata } from 'next';
 import { LegalPage, Section, Email } from '@/components/legal';
+import { OPEN_GRAPH_BASE } from '@/lib/site';
 
-export const metadata = {
-  title: 'Privacy Policy | eMenu',
+export const metadata: Metadata = {
+  title: 'Privacy Policy', // the layout adds " | eMenu"
   description: 'How eMenu collects, uses and protects personal information.',
+  alternates: { canonical: '/privacy' },
+  openGraph: { ...OPEN_GRAPH_BASE, url: '/privacy', title: 'Privacy Policy | eMenu', description: 'How eMenu collects, uses and protects personal information.' },
 };
 
 export default function PrivacyPage() {
